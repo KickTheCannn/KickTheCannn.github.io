@@ -1,0 +1,7 @@
+# Kick the Can
+
+The link page for Kick the Can, a game where you're a soda can on a skateboard.
+
+- Page: https://kickthecannn.github.io/
+- Game: https://kickthecanofficial.itch.io/kick-the-can
+- Instagram: https://www.instagram.com/kickthecan.official
