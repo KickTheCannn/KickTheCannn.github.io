@@ -24,6 +24,8 @@ header{position:relative;overflow:clip;padding:26px 0 44px;background:radial-gra
 header .w{display:grid;gap:22px 56px;justify-items:center}
 .can{width:auto;height:min(390px,46vh);max-width:86vw;object-fit:contain;animation:hop 3.4s cubic-bezier(.3,0,.3,1) infinite;transform-origin:50% 92%}
 @keyframes hop{0%,62%,100%{transform:none}68%{transform:scale(1.03,.95)}78%{transform:translateY(-22px) rotate(-5deg)}88%{transform:scale(1.02,.97)}}
+@keyframes bob{0%,100%{transform:translateY(5px)}50%{transform:translateY(-9px)}}
+@media (prefers-reduced-motion:reduce){.can{animation:bob 3.4s ease-in-out infinite!important}} /* small and slow when the computer asks for less motion */
 .go{width:min(430px,100%);display:grid;gap:12px;text-align:center}
 .go p{font:400 18px/1.4 "Special Elite",Courier,monospace;background:var(--ink);padding:9px 14px 6px;justify-self:center;transform:rotate(-1deg);margin-bottom:4px}
 .b{position:relative;isolation:isolate;display:flex;align-items:center;gap:16px;min-height:76px;padding:14px 22px;color:var(--ink);text-decoration:none;text-align:left;transition:transform .12s}
@@ -40,7 +42,7 @@ button.b{width:100%;border:0;background:none;font:inherit;cursor:pointer}.b.shar
 <img class="can" src="can.png" alt="Kick the Can logo: a soda can in sunglasses riding a skateboard, with soda bursting out of the top" width="637" height="900">
 <nav class="go" aria-label="Links">
 <p>You're a soda can on a skateboard.</p>
-<a class="b top" href="https://kickthecanofficial.itch.io/kick-the-can" target="_blank" rel="noopener"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5v20M11 17l9 9 9-9M5 34h30"/></svg><span><b>Get the game</b>For Windows, on itch.io</span></a>
+<a class="b top" id="get" href="https://kickthecanofficial.itch.io/kick-the-can" target="_blank" rel="noopener"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5v20M11 17l9 9 9-9M5 34h30"/></svg><span><b>Get the game</b>For Windows, on itch.io</span></a>
 <a class="b" href="https://www.instagram.com/kickthecan.official" target="_blank" rel="noopener"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.6" aria-hidden="true"><rect x="5" y="5" width="30" height="30" rx="9"/><circle cx="20" cy="20" r="7"/><circle cx="28.500" cy="11.500" r="1.200" fill="currentColor"/></svg><span><b>Instagram</b>@kickthecan.official</span></a>
 <a class="b" href="https://www.youtube.com/@AshManPOP" target="_blank" rel="noopener"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="34" height="24" rx="7"/><path d="M17 15l8 5-8 5z" fill="currentColor"/></svg><span><b>YouTube</b>@AshManPOP</span></a>
 <button class="b share" id="sh" type="button"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" aria-hidden="true"><path d="M14.500 17.500l11-6.500M14.500 22.500l11 6.500"/><circle cx="10" cy="20" r="5"/><circle cx="30" cy="9" r="5"/><circle cx="30" cy="31" r="5"/></svg><span aria-live="polite"><b>Share</b><i id="sht" style="font-style:normal">Send this page to a friend</i></span></button>
@@ -71,8 +73,9 @@ li{padding-left:34px;position:relative}li::before{content:"";position:absolute;l
   const say = (m, ms) => { clearTimeout(h); t.textContent = m; h = setTimeout(() => { t.textContent = was; }, ms); };
   const old = () => { const a = document.createElement('textarea'); a.value = u; a.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.append(a); a.select(); let ok = false; try { ok = document.execCommand('copy'); } catch {} a.remove(); b.focus(); return ok; };
   b.addEventListener('click', async () => {
-    if (navigator.share && matchMedia('(pointer:coarse)').matches) { try { await navigator.share({ title: 'Kick the Can', text: "You're a soda can on a skateboard.", url: u }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+    if (navigator.share && matchMedia('(pointer:coarse)').matches) { try { await navigator.share({ title: 'Kick the Can', text: "You're a soda can on a skateboard.", url: u }); dispatchEvent(new Event('ktc-share')); return; } catch (e) { if (e.name === 'AbortError') return; } }
     let ok = false; try { await navigator.clipboard.writeText(u); ok = true; } catch { ok = old(); }
+    if (ok) dispatchEvent(new Event('ktc-share'));
     ok ? say('Link copied, now paste it', 3000) : say('kickthecannn.github.io', 9000);
   });
 }
@@ -90,25 +93,30 @@ li{padding-left:34px;position:relative}li::before{content:"";position:absolute;l
 #stat::after{z-index:-2;background:var(--ink);transform:translate(9px,9px)}
 #stat::backdrop{background:#07262acc}
 #stat h2{font-size:27px}#n1{display:block;font:400 clamp(72px,26vw,116px)/1 "Rubik Dirt",Impact,sans-serif;color:var(--teal);margin:14px 0 4px}#stat p{font-size:18px}
+#stat dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0 0;padding-top:16px;border-top:3px dashed #14110f40}#stat dl div{display:flex;flex-direction:column}#stat dd{margin:0;font:400 44px/1 "Rubik Dirt",Impact,sans-serif;color:#c43f12}#stat dt{font-size:16px;line-height:1.25;margin-top:6px}
 #stat button{margin-top:20px;min-height:46px;padding:0 26px;border:0;background:var(--ink);color:var(--bone);font:700 17px Barlow,Arial,sans-serif;cursor:pointer}#stat button:focus-visible{outline:4px solid var(--mus);outline-offset:3px}
 #conf{position:absolute;pointer-events:none;z-index:2}
 </style>
-<dialog id="stat" aria-labelledby="st"><canvas id="conf" aria-hidden="true"></canvas><h2 id="st">This page has been seen by</h2><b id="n1">...</b><p id="n2"></p><form method="dialog"><button>Close</button></form></dialog>
+<dialog id="stat" aria-labelledby="st"><canvas id="conf" aria-hidden="true"></canvas><h2 id="st">This page has been seen by</h2><b id="n1">...</b><p id="n2"></p><dl><div><dd id="n3">...</dd><dt>pressed Get the game</dt></div><div><dd id="n4">...</dd><dt id="t4">shares</dt></div></dl><form method="dialog"><button>Close</button></form></dialog>
 <script>
-{ // view counter: one count per browser for people, one per load for visits. No names, no cookies.
-  const api = 'https://abacus.jasoncameron.dev/', ns = '/kickthecannn.github.io/', ask = async (how, key) => { const q = await fetch(api + how + ns + key); if (q.status === 404) return 0; if (!q.ok) throw 0; return (await q.json()).value; };
-  if (location.hostname === 'kickthecannn.github.io') { ask('hit', 'visits').catch(() => {}); let seen = true; try { seen = localStorage.getItem('ktc-seen'); } catch {} if (!seen) ask('hit', 'people').then(() => localStorage.setItem('ktc-seen', '1')).catch(() => {}); }
+{ // counters: people and game clicks count once per browser, visits and shares count every time. No names, no cookies.
+  const api = 'https://abacus.jasoncameron.dev/', ns = '/kickthecannn.github.io/', ask = async (how, key) => { const q = await fetch(api + how + ns + key, { keepalive: true }); if (q.status === 404) return 0; if (!q.ok) throw 0; return (await q.json()).value; };
+  if (location.hostname === 'kickthecannn.github.io') {
+    const hit = k => ask('hit', k).catch(() => {}), busy = {}, once = (k, mark) => { let had = busy[k]; try { had = had || localStorage.getItem(mark); } catch { had = true; } if (had) return; busy[k] = 1; ask('hit', k).then(() => localStorage.setItem(mark, '1')).catch(() => { busy[k] = 0; }); };
+    hit('visits'); once('people', 'ktc-seen');
+    const get = document.getElementById('get'), pressed = () => once('get-game', 'ktc-get'); get.addEventListener('click', pressed); get.addEventListener('auxclick', e => { if (e.button === 1) pressed(); });
+    addEventListener('ktc-share', () => hit('shares'));
+  }
   const box = document.getElementById('stat'), n1 = document.getElementById('n1'), n2 = document.getElementById('n2'), cv = document.getElementById('conf'); let run = 0;
   const confetti = () => {
-    if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
     const at = box.getBoundingClientRect(), W = innerWidth, H = innerHeight, d = Math.min(2, devicePixelRatio || 1), x = cv.getContext('2d'), me = ++run, C = ['#e8531f', '#e3ac2f', '#17a2a8', '#f3ead2', '#7c3b8c', '#5a9e3f'];
     Object.assign(cv.style, { left: -at.left + 'px', top: -at.top + 'px', width: W + 'px', height: H + 'px' }); cv.width = W * d; cv.height = H * d;
     const P = Array.from({ length: 170 }, (_, i) => { const s = i % 2 ? 1 : -1, a = .5 + Math.random() * .75, v = (.75 + Math.random() * .75) * Math.sqrt(H) * 40; return { x: s > 0 ? -10 : W + 10, y: H * .92, vx: Math.cos(a) * v * s * Math.min(1, W / 900 + .25), vy: -Math.sin(a) * v, r: Math.random() * 7, w: (Math.random() - .5) * 14, k: 6 + Math.random() * 8, c: C[i % 6], o: i % 3 === 0 }; });
     let t0 = performance.now(), age = 0; const step = t => { if (me !== run) return; const dt = Math.min(.04, (t - t0) / 1000); t0 = t; age += dt; x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, W, H); let left = 0; for (const p of P) { p.vy += 900 * dt; const f = Math.exp(-dt * 1.3); p.vx *= f; p.vy *= f; p.x += p.vx * dt + Math.sin(age * 4 + p.r) * .7; p.y += p.vy * dt; p.r += p.w * dt; if (p.y > H + 30) continue; left++; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; if (p.o) { x.beginPath(); x.arc(0, 0, p.k / 2, 0, 7); x.fill(); } else x.fillRect(-p.k / 2, -p.k / 4 * Math.abs(Math.cos(p.r * 1.7)) - 1, p.k, p.k / 2 * Math.abs(Math.cos(p.r * 1.7)) + 2); x.restore(); } if (left && age < 9) requestAnimationFrame(step); else x.clearRect(0, 0, W, H); }; requestAnimationFrame(step);
   };
   const open = async () => {
-    if (!box.open) box.showModal(); n1.textContent = '...'; n2.textContent = ''; confetti();
-    try { const [a, b] = await Promise.all([ask('get', 'people'), ask('get', 'visits')]); n1.textContent = a.toLocaleString(); n2.textContent = (a === 1 ? 'person' : 'people') + ', over ' + b.toLocaleString() + (b === 1 ? ' visit' : ' visits'); } catch { n1.textContent = '?'; n2.textContent = "The counter isn't answering right now. Try again in a minute."; }
+    const n3 = document.getElementById('n3'), n4 = document.getElementById('n4'), t4 = document.getElementById('t4'); if (!box.open) box.showModal(); n1.textContent = n3.textContent = n4.textContent = '...'; n2.textContent = ''; confetti();
+    try { const [a, b, g, s] = await Promise.all(['people', 'visits', 'get-game', 'shares'].map(k => ask('get', k))); n1.textContent = a.toLocaleString(); n2.textContent = (a === 1 ? 'person' : 'people') + ', over ' + b.toLocaleString() + (b === 1 ? ' visit' : ' visits'); n3.textContent = g.toLocaleString(); n4.textContent = s.toLocaleString(); t4.textContent = s === 1 ? 'share' : 'shares'; } catch { n1.textContent = n3.textContent = n4.textContent = '?'; n2.textContent = "The counter isn't answering right now. Try again in a minute."; }
   };
   box.addEventListener('close', () => { run++; }); box.addEventListener('click', e => { if (e.target === box) box.close(); });
   let last = ''; addEventListener('keydown', async e => { if (e.key.length !== 1 || e.ctrlKey || e.metaKey || e.altKey) return; last = (last + e.key.toLowerCase()).slice(-6); if (last.length < 6 || !crypto.subtle) return; const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(last)))].map(v => v.toString(16).padStart(2, '0')).join(''); if (h === '075f0e2443a809fb15e4aabe9881f33f857d30acd7fdf51bda64c66e60527ab7') { last = ''; open(); } });
