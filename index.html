@@ -7,7 +7,7 @@
 <meta property="og:title" content="Kick the Can"><meta property="og:description" content="You're a soda can on a skateboard. Get the game for Windows on itch.io."><meta property="og:type" content="website"><meta property="og:url" content="https://kickthecannn.github.io/"><meta property="og:image" content="https://kickthecannn.github.io/share.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><meta name="theme-color" content="#0f7f86">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;700&family=Rubik+Dirt&family=Special+Elite&display=swap">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{color-scheme:dark;--ink:#14110f;--bone:#f3ead2;--teal:#0f7f86;--deep:#07484d;--org:#e8531f;--mus:#e3ac2f}
 *{box-sizing:border-box;min-width:0}
@@ -67,6 +67,12 @@ li{padding-left:34px;position:relative}li::before{content:"";position:absolute;l
 <ul><li>Twin-stick controls: wind up, swing and flick</li><li>Three levels, plus a level editor</li><li>Skateboard, freeboard and rollerblades</li><li>A story about getting your six-pack back</li><li>A special move for every board</li></ul>
 <div class="sh"><img src="s2.jpg" alt="A can grabbing its freeboard in mid-air" loading="lazy"><img src="s3.jpg" alt="The Crusher truck chasing the can down the street" loading="lazy"><img src="s5.jpg" alt="A can lying flat on its board" loading="lazy"><img src="s1.jpg" alt="The replay editor" loading="lazy"></div></div>
 </div></main>
+<style>
+.foot{background:var(--ink);border-top:3px dashed #f3ead233;padding:26px 0 34px;font-size:16px;color:#d8cfb8}.foot .w{display:grid;gap:10px}.foot nav{display:flex;flex-wrap:wrap;gap:0 22px}.foot a{color:var(--bone);display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}.foot a:hover{color:var(--mus)}.foot a:focus-visible{outline:3px solid var(--mus);outline-offset:2px}.foot p{max-width:70ch}
+</style>
+<footer class="foot"><div class="w"><nav aria-label="Legal"><a href="legal.html#privacy">Privacy</a><a href="legal.html#terms">Terms</a><a href="legal.html#credits">Credits</a><a href="https://www.instagram.com/kickthecan.official" target="_blank" rel="noopener">Contact</a></nav>
+<p>&copy; 2026 Kick the Can. All rights reserved.</p>
+<p>CLONK is a made-up soda. Instagram, YouTube, itch.io and Windows are trademarks of their owners, who don't sponsor or endorse this game.</p></div></footer>
 <script>
 { // phones open their own share menu, computers copy the link
   const u = 'https://kickthecannn.github.io/', b = document.getElementById('sh'), t = document.getElementById('sht'), was = t.textContent; let h;
@@ -101,7 +107,8 @@ li{padding-left:34px;position:relative}li::before{content:"";position:absolute;l
 <script>
 { // counters: people and game clicks count once per browser, visits and shares count every time. No names, no cookies.
   const api = 'https://abacus.jasoncameron.dev/', ns = '/kickthecannn.github.io/', ask = async (how, key) => { const q = await fetch(api + how + ns + key, { keepalive: true }); if (q.status === 404) return 0; if (!q.ok) throw 0; return (await q.json()).value; };
-  if (location.hostname === 'kickthecannn.github.io') {
+  const no = navigator.globalPrivacyControl || navigator.doNotTrack === '1'; // people who ask not to be tracked aren't counted
+  if (location.hostname === 'kickthecannn.github.io' && !no) {
     const hit = k => ask('hit', k).catch(() => {}), busy = {}, once = (k, mark) => { let had = busy[k]; try { had = had || localStorage.getItem(mark); } catch { had = true; } if (had) return; busy[k] = 1; ask('hit', k).then(() => localStorage.setItem(mark, '1')).catch(() => { busy[k] = 0; }); };
     hit('visits'); once('people', 'ktc-seen');
     const get = document.getElementById('get'), pressed = () => once('get-game', 'ktc-get'); get.addEventListener('click', pressed); get.addEventListener('auxclick', e => { if (e.button === 1) pressed(); });
