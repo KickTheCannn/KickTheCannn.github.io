@@ -17,13 +17,13 @@
   if (!still) v.play().catch(() => {});
 }
 
-{ // counters: people and game clicks count once per browser, visits and shares count every time. No names, no cookies.
+{ // counters: people, game clicks and Roblox clicks count once per browser, visits and shares count every time. No names, no cookies.
   const api = 'https://abacus.jasoncameron.dev/', ns = '/kickthecannn.github.io/', ask = async (how, key) => { const q = await fetch(api + how + ns + key, { keepalive: true }); if (q.status === 404) return 0; if (!q.ok) throw 0; return (await q.json()).value; };
   const no = navigator.globalPrivacyControl || navigator.doNotTrack === '1'; // people who ask not to be tracked aren't counted
   if (location.hostname === 'kickthecannn.github.io' && !no) {
     const hit = k => ask('hit', k).catch(() => {}), busy = {}, once = (k, mark) => { let had = busy[k]; try { had = had || localStorage.getItem(mark); } catch { had = true; } if (had) return; busy[k] = 1; ask('hit', k).then(() => localStorage.setItem(mark, '1')).catch(() => { busy[k] = 0; }); };
     hit('visits'); once('people', 'ktc-seen');
-    const get = document.getElementById('get'), pressed = () => once('get-game', 'ktc-get'); get.addEventListener('click', pressed); get.addEventListener('auxclick', e => { if (e.button === 1) pressed(); });
+    for (const [id, key, mark] of [['get', 'get-game', 'ktc-get'], ['rbx', 'roblox', 'ktc-rbx']]) { const b = document.getElementById(id), pressed = () => once(key, mark); b.addEventListener('click', pressed); b.addEventListener('auxclick', e => { if (e.button === 1) pressed(); }); }
     addEventListener('ktc-share', () => hit('shares'));
   }
   const box = document.getElementById('stat'), n1 = document.getElementById('n1'), n2 = document.getElementById('n2'), cv = document.getElementById('conf'); let run = 0;
@@ -34,8 +34,8 @@
     let t0 = performance.now(), age = 0; const step = t => { if (me !== run) return; const dt = Math.min(.04, (t - t0) / 1000); t0 = t; age += dt; x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, W, H); let left = 0; for (const p of P) { p.vy += 900 * dt; const f = Math.exp(-dt * 1.3); p.vx *= f; p.vy *= f; p.x += p.vx * dt + Math.sin(age * 4 + p.r) * .7; p.y += p.vy * dt; p.r += p.w * dt; if (p.y > H + 30) continue; left++; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; if (p.o) { x.beginPath(); x.arc(0, 0, p.k / 2, 0, 7); x.fill(); } else x.fillRect(-p.k / 2, -p.k / 4 * Math.abs(Math.cos(p.r * 1.7)) - 1, p.k, p.k / 2 * Math.abs(Math.cos(p.r * 1.7)) + 2); x.restore(); } if (left && age < 9) requestAnimationFrame(step); else x.clearRect(0, 0, W, H); }; requestAnimationFrame(step);
   };
   const open = async () => {
-    const n3 = document.getElementById('n3'), n4 = document.getElementById('n4'), t4 = document.getElementById('t4'); if (!box.open) box.showModal(); n1.textContent = n3.textContent = n4.textContent = '...'; n2.textContent = ''; confetti();
-    try { const [a, b, g, s] = await Promise.all(['people', 'visits', 'get-game', 'shares'].map(k => ask('get', k))); n1.textContent = a.toLocaleString(); n2.textContent = (a === 1 ? 'person' : 'people') + ', over ' + b.toLocaleString() + (b === 1 ? ' visit' : ' visits'); n3.textContent = g.toLocaleString(); n4.textContent = s.toLocaleString(); t4.textContent = s === 1 ? 'share' : 'shares'; } catch { n1.textContent = n3.textContent = n4.textContent = '?'; n2.textContent = "The counter isn't answering right now. Try again in a minute."; }
+    const n3 = document.getElementById('n3'), n4 = document.getElementById('n4'), t4 = document.getElementById('t4'), n5 = document.getElementById('n5'); if (!box.open) box.showModal(); n1.textContent = n3.textContent = n4.textContent = n5.textContent = '...'; n2.textContent = ''; confetti();
+    try { const [a, b, g, s, r] = await Promise.all(['people', 'visits', 'get-game', 'shares', 'roblox'].map(k => ask('get', k))); n1.textContent = a.toLocaleString(); n2.textContent = (a === 1 ? 'person' : 'people') + ', over ' + b.toLocaleString() + (b === 1 ? ' visit' : ' visits'); n3.textContent = g.toLocaleString(); n4.textContent = s.toLocaleString(); n5.textContent = r.toLocaleString(); t4.textContent = s === 1 ? 'share' : 'shares'; } catch { n1.textContent = n3.textContent = n4.textContent = n5.textContent = '?'; n2.textContent = "The counter isn't answering right now. Try again in a minute."; }
   };
   box.addEventListener('close', () => { run++; }); box.addEventListener('click', e => { if (e.target === box) box.close(); });
   let last = ''; addEventListener('keydown', async e => { if (e.key.length !== 1 || e.ctrlKey || e.metaKey || e.altKey) return; last = (last + e.key.toLowerCase()).slice(-6); if (last.length < 6 || !crypto.subtle) return; const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(last)))].map(v => v.toString(16).padStart(2, '0')).join(''); if (h === '075f0e2443a809fb15e4aabe9881f33f857d30acd7fdf51bda64c66e60527ab7') { last = ''; open(); } });
