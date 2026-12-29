@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src https://abacus.jasoncameron.dev; form-action 'self'; base-uri 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Kick the Can</title>
-<meta name="description" content="You're a soda can on a skateboard. Get the game for Windows on itch.io.">
-<meta property="og:title" content="Kick the Can"><meta property="og:description" content="You're a soda can on a skateboard. Get the game for Windows on itch.io."><meta property="og:type" content="website"><meta property="og:url" content="https://kickthecannn.github.io/"><meta property="og:image" content="https://kickthecannn.github.io/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="You're a soda can on a skateboard. Play it free on Roblox, or get the game for Windows on itch.io.">
+<meta property="og:title" content="Kick the Can"><meta property="og:description" content="You're a soda can on a skateboard. Play it free on Roblox, or get the game for Windows on itch.io."><meta property="og:type" content="website"><meta property="og:url" content="https://kickthecannn.github.io/"><meta property="og:image" content="https://kickthecannn.github.io/share.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><meta name="theme-color" content="#0f7f86">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="fonts/fonts.css">
@@ -33,7 +33,7 @@ header .w{display:grid;gap:22px 56px;justify-items:center}
 .b::before,.b::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--bone);clip-path:polygon(0 8%,9% 2%,31% 7%,55% 0,80% 6%,100% 1%,98.6% 52%,100% 93%,76% 100%,48% 94%,22% 100%,1% 95%)}
 .b::after{z-index:-2;background:var(--ink);transform:translate(7px,7px)}
 .b b{display:block;font:400 25px/1.1 "Rubik Dirt",Impact,sans-serif}.b span{font-size:16px;line-height:1.3}.b svg{width:38px;height:38px;flex:none}
-.b.top{min-height:96px;color:#fff}.b.top::before{background:var(--org)}.b.top b{font-size:32px}
+.b.top{min-height:96px;color:#fff}.b.top::before{background:var(--org)}.b.top b{font-size:32px}.b.rb::before{background:#3a7a2c}
 button.b{width:100%;border:0;background:none;font:inherit;cursor:pointer}.b.share::before{background:var(--mus)}
 .b:hover,.b:focus-visible{transform:translate(4px,3px) rotate(-.8deg)}.b:focus-visible{outline:4px solid var(--mus);outline-offset:5px}
 @media(min-width:820px){header{padding:52px 0 64px;background-position:0 0,0 0}header .w{grid-template-columns:1fr 430px;align-items:center;min-height:min(560px,78vh)}.can{width:auto;height:min(700px,82vh);max-width:100%}header{background:radial-gradient(circle,var(--deep) 27%,transparent 29%) 0 0/16px 16px,repeating-conic-gradient(from 4deg at 30% 48%,#17a2a8 0 8deg,var(--teal) 8deg 16deg)}}
@@ -44,6 +44,7 @@ button.b{width:100%;border:0;background:none;font:inherit;cursor:pointer}.b.shar
 <nav class="go" aria-label="Links">
 <p>You're a soda can on a skateboard.</p>
 <a class="b top" id="get" href="https://kickthecanofficial.itch.io/kick-the-can" target="_blank" rel="noopener"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5v20M11 17l9 9 9-9M5 34h30"/></svg><span><b>Get the game</b>For Windows, on itch.io</span></a>
+<a class="b top rb" href="https://www.roblox.com/join/r91mw" target="_blank" rel="noopener"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11h16c5 0 8 4 9 11 1 5-1 9-4 9-4 0-5-5-8-5H15c-3 0-4 5-8 5-3 0-5-4-4-9 1-7 4-11 9-11zM13 15v7M9.500 18.500h7"/><circle cx="27" cy="18.500" r="1.600" fill="currentColor"/></svg><span><b>Play on Roblox</b>Free, on phone or computer</span></a>
 <a class="b" href="https://www.instagram.com/kickthecan.official" target="_blank" rel="noopener"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.6" aria-hidden="true"><rect x="5" y="5" width="30" height="30" rx="9"/><circle cx="20" cy="20" r="7"/><circle cx="28.500" cy="11.500" r="1.200" fill="currentColor"/></svg><span><b>Instagram</b>@kickthecan.official</span></a>
 <a class="b" href="https://www.youtube.com/@AshManPOP" target="_blank" rel="noopener"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="34" height="24" rx="7"/><path d="M17 15l8 5-8 5z" fill="currentColor"/></svg><span><b>YouTube</b>@AshManPOP</span></a>
 <button class="b share" id="sh" type="button"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" aria-hidden="true"><path d="M14.500 17.500l11-6.500M14.500 22.500l11 6.500"/><circle cx="10" cy="20" r="5"/><circle cx="30" cy="9" r="5"/><circle cx="30" cy="31" r="5"/></svg><span aria-live="polite"><b>Share</b><i id="sht" style="font-style:normal">Send this page to a friend</i></span></button>
@@ -73,7 +74,7 @@ li{padding-left:34px;position:relative}li::before{content:"";position:absolute;l
 </style>
 <footer class="foot"><div class="w"><nav aria-label="Legal"><a href="legal.html#privacy">Privacy</a><a href="legal.html#terms">Terms</a><a href="legal.html#credits">Credits</a><a href="legal.html#contact">Contact</a></nav>
 <p>&copy; 2026 Kick the Can. All rights reserved.</p>
-<p>CLONK is a made-up soda. Instagram, YouTube, itch.io and Windows are trademarks of their owners, who don't sponsor or endorse this game.</p></div></footer>
+<p>CLONK is a made-up soda. Instagram, YouTube, itch.io, Roblox and Windows are trademarks of their owners, who don't sponsor or endorse this game.</p></div></footer>
 <style>
 #stat{position:fixed;inset:0;margin:auto;width:min(420px,calc(100vw - 40px));height:fit-content;border:0;padding:34px 26px 28px;background:none;color:var(--ink);text-align:center;overflow:visible;isolation:isolate}
 #stat::before,#stat::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--bone);clip-path:polygon(0 3%,12% 0,34% 2.500%,58% 0,82% 2.500%,100% .5%,98.800% 34%,100% 66%,98.600% 98%,74% 100%,47% 97.500%,21% 100%,1% 98%,1.500% 55%)}
